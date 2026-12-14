@@ -13,10 +13,10 @@ def seed_demo_data() -> None:
     db = SessionLocal()
     try:
         demo_users = [
-            ("cafeteria@demo.local", "Campus Cafeteria Demo", "DemoPass123!"),
-            ("bakery@demo.local", "Student Bakery Demo", "DemoPass123!"),
-            ("student1@demo.local", "Amina Demo", "DemoPass123!"),
-            ("student2@demo.local", "Timur Demo", "DemoPass123!"),
+            ("cafeteria@example.com", "Campus Cafeteria Demo", "DemoPass123!"),
+            ("bakery@example.com", "Student Bakery Demo", "DemoPass123!"),
+            ("student1@example.com", "Amina Demo", "DemoPass123!"),
+            ("student2@example.com", "Timur Demo", "DemoPass123!"),
         ]
 
         users_by_email: dict[str, User] = {}
@@ -35,10 +35,10 @@ def seed_demo_data() -> None:
         existing_offers = db.scalars(select(Offer)).all()
         if not existing_offers:
             now = datetime.now(timezone.utc)
-            cafeteria = users_by_email["cafeteria@demo.local"]
-            bakery = users_by_email["bakery@demo.local"]
-            student1 = users_by_email["student1@demo.local"]
-            student2 = users_by_email["student2@demo.local"]
+            cafeteria = users_by_email["cafeteria@example.com"]
+            bakery = users_by_email["bakery@example.com"]
+            student1 = users_by_email["student1@example.com"]
+            student2 = users_by_email["student2@example.com"]
 
             offer_plov = Offer(
                 owner_id=cafeteria.id,
